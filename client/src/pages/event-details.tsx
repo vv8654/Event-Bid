@@ -58,7 +58,9 @@ export default function EventDetails() {
     maybe: event.guests.filter(g => g.status === 'maybe').length,
     no: event.guests.filter(g => g.status === 'no').length,
     invited: event.guests.length,
-    responseRate: Math.round(((event.guests.filter(g => g.status !== 'invited').length) / event.guests.length) * 100)
+    responseRate: event.guests.length > 0 
+      ? Math.round(((event.guests.filter(g => g.status !== 'invited').length) / event.guests.length) * 100)
+      : 0
   };
 
   return (
@@ -255,9 +257,15 @@ export default function EventDetails() {
                     {/* Progress Bar */}
                     <div className="space-y-3">
                       <div className="flex h-4 rounded-full overflow-hidden bg-muted/50">
-                        <div style={{ width: `${(stats.going / stats.invited) * 100}%` }} className="bg-primary transition-all duration-1000" />
-                        <div style={{ width: `${(stats.maybe / stats.invited) * 100}%` }} className="bg-accent transition-all duration-1000" />
-                        <div style={{ width: `${(stats.no / stats.invited) * 100}%` }} className="bg-gray-400 transition-all duration-1000" />
+                        {stats.invited > 0 ? (
+                          <>
+                            <div style={{ width: `${(stats.going / stats.invited) * 100}%` }} className="bg-primary transition-all duration-1000" />
+                            <div style={{ width: `${(stats.maybe / stats.invited) * 100}%` }} className="bg-accent transition-all duration-1000" />
+                            <div style={{ width: `${(stats.no / stats.invited) * 100}%` }} className="bg-gray-400 transition-all duration-1000" />
+                          </>
+                        ) : (
+                          <div className="w-full bg-muted/20" />
+                        )}
                       </div>
                       <div className="flex justify-between text-xs text-muted-foreground px-1 font-medium">
                          <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-primary" /> {stats.going} Going</span>
