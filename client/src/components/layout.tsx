@@ -83,7 +83,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Link href="/profile">
                   <DropdownMenuItem className="cursor-pointer">Profile</DropdownMenuItem>
                 </Link>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <Link href="/settings">
+                  <DropdownMenuItem className="cursor-pointer">Settings</DropdownMenuItem>
+                </Link>
                 <DropdownMenuItem>Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
