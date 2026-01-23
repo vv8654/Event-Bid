@@ -38,22 +38,22 @@ export default function Home() {
       <section>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-serif font-semibold">Your Events</h2>
-          <div className="flex gap-2">
+          <div className="flex p-1 bg-muted rounded-full w-fit">
             <Button 
-              variant={filter === 'past' ? 'secondary' : 'outline'} 
+              variant="ghost" 
               size="sm" 
-              className="rounded-full"
-              onClick={() => setFilter('past')}
-            >
-              Past
-            </Button>
-            <Button 
-              variant={filter === 'upcoming' ? 'secondary' : 'outline'} 
-              size="sm" 
-              className="rounded-full"
+              className={`rounded-full px-6 transition-all duration-200 ${filter === 'upcoming' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
               onClick={() => setFilter('upcoming')}
             >
               Upcoming
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={`rounded-full px-6 transition-all duration-200 ${filter === 'past' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              onClick={() => setFilter('past')}
+            >
+              Past
             </Button>
           </div>
         </div>
