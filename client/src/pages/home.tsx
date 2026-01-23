@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,10 @@ import { Link } from "wouter";
 import { MOCK_EVENTS } from "@/lib/mock-data";
 
 export default function Home() {
+  const [filter, setFilter] = useState<"upcoming" | "past">("upcoming");
+
+  const filteredEvents = MOCK_EVENTS.filter(event => event.status === filter);
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -21,7 +26,9 @@ export default function Home() {
             Welcome back, Varun.
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mb-8">
-            You have <span className="text-primary font-semibold">2 upcoming events</span> this week. 
+            You have <span className="text-primary font-semibold">
+              {MOCK_EVENTS.filter(e => e.status === 'upcoming').length} upcoming events
+            </span> this week. 
             Everything is on track.
           </p>
         </motion.div>
@@ -32,28 +39,44 @@ export default function Home() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-serif font-semibold">Your Events</h2>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="rounded-full">Past</Button>
-            <Button variant="secondary" size="sm" className="rounded-full">Upcoming</Button>
+            <Button 
+              variant={filter === 'past' ? 'secondary' : 'outline'} 
+              size="sm" 
+              className="rounded-full"
+              onClick={() => setFilter('past')}
+            >
+              Past
+            </Button>
+            <Button 
+              variant={filter === 'upcoming' ? 'secondary' : 'outline'} 
+              size="sm" 
+              className="rounded-full"
+              onClick={() => setFilter('upcoming')}
+            >
+              Upcoming
+            </Button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Create New Card */}
-          <Link href="/create">
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              className="h-full min-h-[300px] border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center p-6 text-center hover:border-primary/50 hover:bg-accent/50 transition-all cursor-pointer group"
-            >
-              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <Plus className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Host an Event</h3>
-              <p className="text-muted-foreground text-sm">Create a new invite, track RSVPs, and gather your people.</p>
-            </motion.div>
-          </Link>
+          {/* Create New Card (Only show for upcoming) */}
+          {filter === 'upcoming' && (
+            <Link href="/create">
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="h-full min-h-[300px] border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center p-6 text-center hover:border-primary/50 hover:bg-accent/50 transition-all cursor-pointer group"
+              >
+                <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Plus className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Host an Event</h3>
+                <p className="text-muted-foreground text-sm">Create a new invite, track RSVPs, and gather your people.</p>
+              </motion.div>
+            </Link>
+          )}
 
           {/* Event Cards */}
-          {MOCK_EVENTS.map((event, index) => (
+          {filteredEvents.map((event, index) => (
             <Link key={event.id} href={`/event/${event.id}`}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -113,3 +136,4 @@ export default function Home() {
     </Layout>
   );
 }
+
