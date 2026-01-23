@@ -1,0 +1,29 @@
+🎥 EVITE PITCH — SMOOTH, HUMAN, ONE FLOW (≈2:40–2:55)
+
+“Hey, my name is Varun.
+For this pitch, I’m going to talk about Evite and the problem it solves.
+
+When someone hosts an event — like a birthday, a dinner, a baby shower, or just a group hangout — the hardest part usually isn’t the event itself. It’s coordination.
+Hosts have to invite people, keep track of who’s coming, and communicate updates, but that information usually ends up spread across texts, emails, and group chats.
+Because everything is scattered, hosts don’t have a clear picture of attendance and end up spending time chasing responses or repeating the same information.
+
+That lack of coordination matters more than it seems. When you don’t know how many people are coming, you either over-prepare or under-prepare, and both cost time and money.
+It also creates stress, because hosts are constantly unsure whether people saw the invite or the latest update.
+The key insight here is that hosting becomes difficult when information isn’t centralized. If invitations, RSVPs, and updates all lived in one place, event planning would be much more predictable.
+
+That’s where Evite comes in.
+Evite works as a single hub for event coordination. Hosts can send invitations, track RSVPs in real time, and send reminders or updates that are tied directly to the event.
+Instead of managing multiple tools, everything — the guest list, responses, and communication — lives in one place.
+
+From the guest side, responding is intentionally simple. Guests can RSVP through a link without downloading an app or creating an account, which lowers friction and helps increase response rates.
+At its core, Evite proves that centralizing coordination reduces the effort required from hosts and improves clarity around attendance.
+
+From a build perspective, Evite is designed as a lightweight web-based platform centered around email invitations and shareable links.
+The core systems behind it are structured RSVP tracking, automated reminder triggers, and event-level messaging tied to each invite.
+In practice, that means there’s a backend storing event details and RSVP states, scheduled reminders that go out before key dates, and a messaging layer that pushes updates to all guests at once.
+
+Because of this structure, success can be measured with clear metrics, like RSVP response rate after invitations are sent, time to first response, and a reduction in guests marked as no response.
+The biggest risk is that guests still ignore invitations or reminders entirely.
+But even in that case, Evite adds value by making non-responses visible early, which allows hosts to follow up more effectively.
+
+Overall, by centralizing communication and attendance tracking, Evite reduces the coordination burden of hosting and makes event planning easier for everyday users.”
