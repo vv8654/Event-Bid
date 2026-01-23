@@ -37,9 +37,37 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-              <Bell className="w-5 h-5" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary relative">
+                  <Bell className="w-5 h-5" />
+                  <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-background" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-80">
+                <div className="flex items-center justify-between p-4 border-b border-border">
+                  <h3 className="font-semibold text-sm">Notifications</h3>
+                  <Button variant="ghost" size="sm" className="h-auto p-0 text-xs text-primary">Mark all as read</Button>
+                </div>
+                <div className="max-h-[300px] overflow-y-auto">
+                  <DropdownMenuItem className="p-4 cursor-pointer border-b border-border/50 last:border-0 flex flex-col items-start gap-1">
+                    <p className="text-sm font-medium leading-none">Alex Chen RSVP'd Going</p>
+                    <p className="text-xs text-muted-foreground">Varun's 30th Birthday Dinner • 2h ago</p>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-4 cursor-pointer border-b border-border/50 last:border-0 flex flex-col items-start gap-1">
+                    <p className="text-sm font-medium leading-none">New Comment from Sarah</p>
+                    <p className="text-xs text-muted-foreground">"Can't wait for the dinner!" • 5h ago</p>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-4 cursor-pointer border-b border-border/50 last:border-0 flex flex-col items-start gap-1">
+                    <p className="text-sm font-medium leading-none">Reminder Sent</p>
+                    <p className="text-xs text-muted-foreground">System sent reminders to 3 guests • 1d ago</p>
+                  </DropdownMenuItem>
+                </div>
+                <div className="p-2 text-center border-t border-border">
+                  <Button variant="ghost" size="sm" className="w-full text-xs text-muted-foreground">View all activity</Button>
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
             
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
