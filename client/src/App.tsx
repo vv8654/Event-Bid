@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import CreateEvent from "@/pages/create-event";
 import EventDetails from "@/pages/event-details";
 import Profile from "@/pages/profile";
+import Activity from "@/pages/activity";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/create" component={CreateEvent} />
       <Route path="/event/:id" component={EventDetails} />
       <Route path="/profile" component={Profile} />
+      <Route path="/activity" component={Activity} />
       <Route component={NotFound} />
     </Switch>
   );

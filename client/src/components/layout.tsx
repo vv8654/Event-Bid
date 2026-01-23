@@ -64,7 +64,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </DropdownMenuItem>
                 </div>
                 <div className="p-2 text-center border-t border-border">
-                  <Button variant="ghost" size="sm" className="w-full text-xs text-muted-foreground">View all activity</Button>
+                  <Link href="/activity">
+                    <Button variant="ghost" size="sm" className="w-full text-xs text-muted-foreground cursor-pointer">View all activity</Button>
+                  </Link>
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
