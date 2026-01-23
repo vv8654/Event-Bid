@@ -1,0 +1,87 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Plus, Calendar, Bell, Menu, User } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+
+  return (
+    <div className="min-h-screen bg-background font-sans text-foreground flex flex-col">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <Link href="/">
+            <a className="font-serif text-2xl font-bold text-primary tracking-tight flex items-center gap-2">
+              <span className="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-lg">E</span>
+              Evite
+            </a>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-6">
+            <Link href="/">
+              <a className={`text-sm font-medium transition-colors hover:text-primary ${location === "/" ? "text-primary" : "text-muted-foreground"}`}>
+                Dashboard
+              </a>
+            </Link>
+            <Link href="/create">
+              <a className={`text-sm font-medium transition-colors hover:text-primary ${location === "/create" ? "text-primary" : "text-muted-foreground"}`}>
+                Create Event
+              </a>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+              <Bell className="w-5 h-5" />
+            </Button>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                   <div className="w-8 h-8 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center font-medium text-sm">
+                     V
+                   </div>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>Profile</DropdownMenuItem>
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Sign out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Link href="/create">
+              <Button className="hidden md:flex rounded-full px-6 shadow-md hover:shadow-lg transition-all" size="sm">
+                <Plus className="w-4 h-4 mr-2" />
+                New Event
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="flex-1 container mx-auto px-4 py-8">
+        {children}
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-border/50 py-8 bg-muted/30">
+        <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">© 2026 Evite Concept. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy</a>
+            <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Terms</a>
+            <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Help</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
