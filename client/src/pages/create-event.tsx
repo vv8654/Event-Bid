@@ -15,6 +15,8 @@ const STEPS = [
   { id: 3, title: "Preview" }
 ];
 
+import { MOCK_EVENTS } from "@/lib/mock-data";
+
 export default function CreateEvent() {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState(1);
@@ -30,7 +32,23 @@ export default function CreateEvent() {
   const prevStep = () => setStep(s => Math.max(s - 1, 1));
 
   const handlePublish = () => {
-    setLocation("/event/1"); // Redirect to demo event
+    // Add the new event to our mock data array (frontend only)
+    const newEvent = {
+      id: Math.random().toString(36).substr(2, 9),
+      title: formData.title || "Untitled Event",
+      description: formData.description || "No description",
+      date: formData.date || new Date().toISOString().split('T')[0],
+      time: formData.time || "12:00",
+      location: formData.location || "TBD",
+      host: "Varun",
+      image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&auto=format&fit=crop",
+      status: "upcoming" as const,
+      guests: []
+    };
+    
+    MOCK_EVENTS.unshift(newEvent);
+    
+    setLocation("/");
   };
 
   return (
