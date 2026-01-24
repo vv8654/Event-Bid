@@ -1,10 +1,44 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Settings, Mail, Calendar, MapPin } from "lucide-react";
+import { Settings, Mail, Calendar, MapPin, User, Camera } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Profile() {
+  const { toast } = useToast();
+  const [profile, setProfile] = useState({
+    name: "Varun",
+    bio: "Event Enthusiast",
+    email: "varun@example.com",
+    location: "New York, NY",
+    memberSince: "January 2026"
+  });
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [editData, setEditData] = useState({ ...profile });
+
+  const handleSave = () => {
+    setProfile(editData);
+    setIsEditing(false);
+    toast({
+      title: "Profile updated",
+      description: "Your changes have been saved successfully.",
+    });
+  };
+
   return (
     <Layout>
       <div className="max-w-4xl mx-auto space-y-8">
@@ -12,14 +46,72 @@ export default function Profile() {
           <Card className="w-full md:w-1/3 border-0 shadow-sm">
             <CardContent className="pt-8 flex flex-col items-center">
               <Avatar className="w-24 h-24 mb-4">
-                <AvatarFallback className="bg-primary text-primary-foreground text-2xl font-bold">V</AvatarFallback>
+                <AvatarFallback className="bg-primary text-primary-foreground text-2xl font-bold">
+                  {profile.name.charAt(0)}
+                </AvatarFallback>
               </Avatar>
-              <h1 className="text-2xl font-serif font-bold">Varun</h1>
-              <p className="text-muted-foreground mb-6">Event Enthusiast</p>
-              <Button variant="outline" className="w-full rounded-full">
-                <Settings className="w-4 h-4 mr-2" />
-                Edit Profile
-              </Button>
+              <h1 className="text-2xl font-serif font-bold">{profile.name}</h1>
+              <p className="text-muted-foreground mb-6">{profile.bio}</p>
+              
+              <Dialog open={isEditing} onOpenChange={setIsEditing}>
+                <DialogTrigger asChild>
+                  <Button variant="outline" className="w-full rounded-full">
+                    <Settings className="w-4 h-4 mr-2" />
+                    Edit Profile
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                  <DialogHeader>
+                    <DialogTitle className="font-serif">Edit Profile</DialogTitle>
+                    <DialogDescription>
+                      Make changes to your profile here. Click save when you're done.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="flex flex-col items-center mb-4">
+                      <div className="relative group cursor-pointer">
+                        <Avatar className="w-20 h-20 border-2 border-primary/10">
+                          <AvatarFallback className="bg-primary/5 text-primary text-xl font-bold">
+                            {editData.name.charAt(0)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Camera className="w-6 h-6 text-white" />
+                        </div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Change photo</p>
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="name">Name</Label>
+                      <Input
+                        id="name"
+                        value={editData.name}
+                        onChange={(e) => setEditData({ ...editData, name: e.target.value })}
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="bio">Bio</Label>
+                      <Input
+                        id="bio"
+                        value={editData.bio}
+                        onChange={(e) => setEditData({ ...editData, bio: e.target.value })}
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="location">Location</Label>
+                      <Input
+                        id="location"
+                        value={editData.location}
+                        onChange={(e) => setEditData({ ...editData, location: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+                    <Button onClick={handleSave} className="rounded-full">Save Changes</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </CardContent>
           </Card>
 
@@ -31,15 +123,15 @@ export default function Profile() {
               <CardContent className="space-y-4">
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <Mail className="w-4 h-4" />
-                  <span>varun@example.com</span>
+                  <span>{profile.email}</span>
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <Calendar className="w-4 h-4" />
-                  <span>Member since January 2026</span>
+                  <span>Member since {profile.memberSince}</span>
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <MapPin className="w-4 h-4" />
-                  <span>New York, NY</span>
+                  <span>{profile.location}</span>
                 </div>
               </CardContent>
             </Card>
