@@ -1,8 +1,8 @@
 import { format, addDays } from "date-fns";
-import dinnerPartyImg from "../assets/images/dinner-party.jpg";
-import birthdayCakeImg from "../assets/images/birthday-cake.jpg";
-import babyShowerImg from "../assets/images/baby-shower.jpg";
-import hikingImg from "../assets/images/hiking.jpg";
+import dinnerPartyImg from "../assets/birthday.jpg";
+import birthdayCakeImg from "../assets/party.jpg";
+import babyShowerImg from "../assets/dinner.jpg";
+import hikingImg from "../assets/party.jpg";
 
 export type EventStatus = "upcoming" | "past" | "draft";
 

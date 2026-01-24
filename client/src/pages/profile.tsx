@@ -17,6 +17,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
+import avatarImg from "@/assets/avatar.jpg";
+
 export default function Profile() {
   const { toast } = useToast();
   const [profile, setProfile] = useState({
@@ -25,7 +27,7 @@ export default function Profile() {
     email: "varun@example.com",
     location: "New York, NY",
     memberSince: "January 2026",
-    avatar: ""
+    avatar: avatarImg
   });
 
   const [isEditing, setIsEditing] = useState(false);
