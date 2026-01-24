@@ -24,11 +24,27 @@ export default function Profile() {
     bio: "Event Enthusiast",
     email: "varun@example.com",
     location: "New York, NY",
-    memberSince: "January 2026"
+    memberSince: "January 2026",
+    avatar: ""
   });
 
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ ...profile });
+
+  const handlePhotoChange = () => {
+    const photos = [
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"
+    ];
+    const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
+    setEditData({ ...editData, avatar: randomPhoto });
+    toast({
+      title: "Photo updated",
+      description: "Profile photo preview updated.",
+    });
+  };
 
   const handleSave = () => {
     setProfile(editData);
@@ -46,9 +62,13 @@ export default function Profile() {
           <Card className="w-full md:w-1/3 border-0 shadow-sm">
             <CardContent className="pt-8 flex flex-col items-center">
               <Avatar className="w-24 h-24 mb-4">
-                <AvatarFallback className="bg-primary text-primary-foreground text-2xl font-bold">
-                  {profile.name.charAt(0)}
-                </AvatarFallback>
+                {profile.avatar ? (
+                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-full" />
+                ) : (
+                  <AvatarFallback className="bg-primary text-primary-foreground text-2xl font-bold">
+                    {profile.name.charAt(0)}
+                  </AvatarFallback>
+                )}
               </Avatar>
               <h1 className="text-2xl font-serif font-bold">{profile.name}</h1>
               <p className="text-muted-foreground mb-6">{profile.bio}</p>
@@ -69,17 +89,24 @@ export default function Profile() {
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                     <div className="flex flex-col items-center mb-4">
-                      <div className="relative group cursor-pointer">
+                      <div 
+                        className="relative group cursor-pointer"
+                        onClick={handlePhotoChange}
+                      >
                         <Avatar className="w-20 h-20 border-2 border-primary/10">
-                          <AvatarFallback className="bg-primary/5 text-primary text-xl font-bold">
-                            {editData.name.charAt(0)}
-                          </AvatarFallback>
+                          {editData.avatar ? (
+                            <img src={editData.avatar} alt="Preview" className="w-full h-full object-cover rounded-full" />
+                          ) : (
+                            <AvatarFallback className="bg-primary/5 text-primary text-xl font-bold">
+                              {editData.name.charAt(0)}
+                            </AvatarFallback>
+                          )}
                         </Avatar>
                         <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <Camera className="w-6 h-6 text-white" />
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2">Change photo</p>
+                      <p className="text-xs text-muted-foreground mt-2">Click photo to shuffle</p>
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="name">Name</Label>
