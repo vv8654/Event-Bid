@@ -144,7 +144,33 @@ export default function EventDetails() {
                       <p className="text-muted-foreground text-base">
                         {event.location}
                         <br />
-                        <a href="#" className="text-primary hover:underline text-sm font-medium">View Map</a>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <button className="text-primary hover:underline text-sm font-medium">View Map</button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-2xl">
+                            <DialogHeader>
+                              <DialogTitle className="font-serif">Event Location</DialogTitle>
+                              <DialogDescription>{event.location}</DialogDescription>
+                            </DialogHeader>
+                            <div className="aspect-video w-full rounded-lg overflow-hidden border border-border bg-muted relative">
+                              <img 
+                                src={`https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&auto=format&fit=crop`} 
+                                alt="Map placeholder" 
+                                className="w-full h-full object-cover grayscale opacity-50"
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="bg-background/90 backdrop-blur-sm p-4 rounded-2xl shadow-xl border border-border flex flex-col items-center gap-2">
+                                  <MapPin className="w-8 h-8 text-primary animate-bounce" />
+                                  <span className="font-medium text-sm">Map preview for {event.location}</span>
+                                  <Button variant="outline" size="sm" className="mt-2 rounded-full" onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`, '_blank')}>
+                                    Open in Google Maps
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
                       </p>
                     </div>
                   </div>
