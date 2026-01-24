@@ -25,8 +25,20 @@ export default function CreateEvent() {
     date: "",
     time: "",
     location: "",
-    description: ""
+    description: "",
+    image: ""
   });
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData({ ...formData, image: reader.result as string });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const nextStep = () => setStep(s => Math.min(s + 1, 3));
   const prevStep = () => setStep(s => Math.max(s - 1, 1));
@@ -178,9 +190,25 @@ export default function CreateEvent() {
                       
                       <div className="space-y-2">
                          <Label>Cover Image</Label>
-                         <div className="border-2 border-dashed border-muted rounded-lg h-32 flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/30 transition-colors cursor-pointer group">
-                            <ImageIcon className="w-8 h-8 mb-2 group-hover:text-primary transition-colors" />
-                            <span className="group-hover:text-foreground transition-colors">Upload or choose an image</span>
+                         <div 
+                           className="border-2 border-dashed border-muted rounded-lg h-48 flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/30 transition-colors cursor-pointer group relative overflow-hidden"
+                           onClick={() => document.getElementById('event-image')?.click()}
+                         >
+                            {formData.image ? (
+                              <img src={formData.image} className="w-full h-full object-cover" alt="Event cover" />
+                            ) : (
+                              <>
+                                <ImageIcon className="w-8 h-8 mb-2 group-hover:text-primary transition-colors" />
+                                <span className="group-hover:text-foreground transition-colors">Upload a cover image</span>
+                              </>
+                            )}
+                            <input 
+                              type="file" 
+                              id="event-image" 
+                              className="hidden" 
+                              accept="image/*"
+                              onChange={handleImageUpload}
+                            />
                          </div>
                       </div>
                     </div>

@@ -33,19 +33,19 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ ...profile });
 
-  const handlePhotoChange = () => {
-    const photos = [
-      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop",
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"
-    ];
-    const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
-    setEditData({ ...editData, avatar: randomPhoto });
-    toast({
-      title: "Photo updated",
-      description: "Profile photo preview updated.",
-    });
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setEditData({ ...editData, avatar: reader.result as string });
+        toast({
+          title: "Photo uploaded",
+          description: "Click Save to update your profile.",
+        });
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSave = () => {
@@ -93,7 +93,7 @@ export default function Profile() {
                     <div className="flex flex-col items-center mb-4">
                       <div 
                         className="relative group cursor-pointer"
-                        onClick={handlePhotoChange}
+                        onClick={() => document.getElementById('avatar-upload')?.click()}
                       >
                         <Avatar className="w-20 h-20 border-2 border-primary/10">
                           {editData.avatar ? (
@@ -107,8 +107,15 @@ export default function Profile() {
                         <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <Camera className="w-6 h-6 text-white" />
                         </div>
+                        <input 
+                          type="file" 
+                          id="avatar-upload" 
+                          className="hidden" 
+                          accept="image/*"
+                          onChange={handlePhotoChange}
+                        />
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2">Click photo to shuffle</p>
+                      <p className="text-xs text-muted-foreground mt-2">Click photo to upload</p>
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="name">Name</Label>
