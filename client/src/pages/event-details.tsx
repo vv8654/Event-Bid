@@ -60,8 +60,19 @@ export default function EventDetails() {
     invited: event.guests.length,
     responseRate: event.guests.length > 0 
       ? Math.round(((event.guests.filter(g => g.status !== 'invited').length) / event.guests.length) * 100)
+      : 0,
+    attendanceProbability: event.guests.length > 0
+      ? Math.round(((event.guests.filter(g => g.status === 'going').length + (event.guests.filter(g => g.status === 'maybe').length * 0.5)) / event.guests.length) * 100)
       : 0
   };
+
+  const getProbabilityLabel = (prob: number) => {
+    if (prob >= 80) return { label: "High Confidence", color: "text-green-600", bg: "bg-green-50" };
+    if (prob >= 50) return { label: "Likely", color: "text-amber-600", bg: "bg-amber-50" };
+    return { label: "Low Certainty", color: "text-muted-foreground", bg: "bg-muted" };
+  };
+
+  const probInfo = getProbabilityLabel(stats.attendanceProbability);
 
   return (
     <Layout>
@@ -252,6 +263,21 @@ export default function EventDetails() {
                     <div className="flex items-center justify-between">
                       <h3 className="font-bold text-lg">Guest List</h3>
                       <Badge variant="outline" className="font-mono bg-background">{stats.responseRate}% Responded</Badge>
+                    </div>
+
+                    {/* Attendance Probability Insight */}
+                    <div className={`p-4 rounded-xl border border-border/50 ${probInfo.bg} transition-all`}>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Attendance Probability</span>
+                        <span className={`text-sm font-bold ${probInfo.color}`}>{probInfo.label}</span>
+                      </div>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-3xl font-serif font-bold tracking-tight">{stats.attendanceProbability}%</span>
+                        <span className="text-sm text-muted-foreground">estimated turnout</span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground mt-2 leading-tight">
+                        Based on current RSVPs (Yes = 100%, Maybe = 50%)
+                      </p>
                     </div>
                     
                     {/* Progress Bar */}
